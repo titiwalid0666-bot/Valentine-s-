@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #ffe4e1;
+            font-family: 'Courier New', Courier, monospace;
+            height: 100vh; width: 100vw;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            transition: background 0.3s;
+        }
+
+        /* Floating Roses */
+        .decor { position: absolute; font-size: 20px; pointer-events: none; animation: float 5s infinite linear; opacity: 0.5; }
+        @keyframes float { 0% { transform: translateY(110vh); } 100% { transform: translateY(-10vh); } }
+
+        /* Slide Control */
+        .slide { display: none; flex-direction: column; align-items: center; width: 90%; text-align: center; }
+        .active { display: flex; animation: fadeIn 0.5s; }
+
+        /* Buttons */
+        .btn-yes {
+            background-color: #6a0dad; color: white; border: none; border-radius: 15px;
+            padding: 10px 15px; display: flex; align-items: center; justify-content: center;
+            min-width: 170px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin: 15px auto;
+        }
+        .kuromi-icon { width: 35px; height: 35px; object-fit: contain; margin-right: 15px; }
+        .yes-text { font-size: 1.2rem; font-weight: bold; }
+
+        .btn-no { background: #444; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; z-index: 100; position: relative; }
+
+        .img-box { width: 230px; border-radius: 15px; margin-bottom: 15px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .letter-content {
+            color: #d63384; font-size: 1rem; line-height: 1.6;
+            max-width: 85%; font-weight: bold;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body id="main-body">
+
+    <div class="decor" style="left:10%">🌹</div>
+    <div class="decor" style="left:50%; animation-delay:2s">❤️</div>
+    <div class="decor" style="left:85%; animation-delay:1s">🌸</div>
+
+    <div class="slide active" id="slide1">
+        <img src="https://i.ibb.co/gbZmtDVc/first-page.jpg" class="img-box">
+        <h2 style="color: #d63384;">Will you be my Valentine?</h2>
+        <button class="btn-yes" onclick="nextSlide(2)">
+            <img src="https://i.ibb.co/LD55gqD9/kuromi.png" class="kuromi-icon">
+            <span class="yes-text">YES</span>
+        </button>
+        <button class="btn-no" id="no-btn" onmouseover="handleNo()" onclick="handleNo()">no 🙂🔪</button>
+    </div>
+
+    <div class="slide" id="angry-slide">
+        <img src="https://i.ibb.co/tTBmF48d/angry-cat.jpg" class="img-box">
+        <h2 style="color:red; font-size: 1.1rem;">how tf did u see it negga click yes</h2>
+        <button class="btn-yes" onclick="nextSlide(2)">
+            <img src="https://i.ibb.co/LD55gqD9/kuromi.png" class="kuromi-icon">
+            <span class="yes-text">YES</span>
+        </button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <img src="https://i.ibb.co/2YRYv6DZ/cat-msg.jpg" class="img-box">
+        <h3 style="color: #d63384;">yaaay she said yeah</h3>
+        <button class="btn-yes" style="background:#ff69b4; min-width:200px;" onclick="nextSlide(3)">
+            <span style="width:100%; text-align:center;">Next ➔</span>
+        </button>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h3 style="color: #d63384;">negga ik u can't go out</h3>
+        <img src="https://i.ibb.co/xvXvFtb/letter.jpg" class="img-box">
+        <button class="btn-yes" style="background:#ff69b4; min-width:200px;" onclick="nextSlide(4)">
+            <span style="width:100%; text-align:center;">Read the letter ➔</span>
+        </button>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h2 style="color: #d63384; text-decoration: underline;">From the heart</h2>
+        <div class="letter-content">
+            <p>I know you can't go out today, but that doesn't change a single thing. I'd rather spend a locked-down day with you than a free day with anyone else.</p>
+            <p>You're my everything. ❤️</p>
+        </div>
+        <button class="btn-yes" style="background:#ff69b4; margin-top:20px;" onclick="nextSlide(5)">
+            <span style="width:100%; text-align:center;">Next ➔</span>
+        </button>
+    </div>
+
+    <div class="slide" id="slide5">
+        <img src="https://i.ibb.co/tP2t7YXx/isis.jpg" class="img-box">
+        <p style="font-weight:bold; color: #333;">negga remdan is close this sht is haram</p>
+        <button class="btn-yes" style="background: green; min-width: 220px;" onclick="nextSlide(6)">
+            <span style="width:100%; text-align:center;">Love fi Allah</span>
+        </button>
+    </div>
+
+    <div class="slide" id="slide6">
+        <h2 style="color: #d63384;">this is the subject</h2>
+        <h1 style="font-size: 2.5rem;">I'm an engineer 😔</h1>
+        <p style="font-size: 0.8rem; color: #888;">Happy Valentine's Day!</p>
+        <p onclick="location.reload()" style="font-size:10px; color:#888; margin-top:20px; cursor:pointer;">[Reset]</p>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noBtn = document.getElementById('no-btn');
+
+        function handleNo() {
+            if (noCount < 4) {
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+                noCount++;
+            } else {
+                document.getElementById('main-body').style.backgroundColor = 'black';
+                document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+                document.getElementById('angry-slide').classList.add('active');
+            }
+        }
+
+        function nextSlide(n) {
+            document.getElementById('main-body').style.backgroundColor = '#ffe4e1';
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+        }
+    </script>
+</body>
+</html>
